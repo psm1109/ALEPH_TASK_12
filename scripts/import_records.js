@@ -141,7 +141,7 @@ function build(folder) {
   }
   const submissions = rows("submissions.json", "submissions", ["code", "date", "status", "title", "body", "source"], ["observations"], "code");
   for (const row of submissions) {
-    check(/^T\d{2,}$/.test(row.code), "submissions.json: 코드는 T01 형식입니다.");
+    check(/^(?:T\d{2,}|BR-[A-Z])$/.test(row.code), "submissions.json: 코드는 T01 또는 BR-A 형식입니다.");
     check(["제출 완료", "최종 확인 완료"].includes(row.status), "submissions.json: 상태는 제출 완료/최종 확인 완료입니다.");
     row.title = text(row.title); row.body = text(row.body);
     check(row.title, "submissions.json: 과제 제목이 필요합니다.");

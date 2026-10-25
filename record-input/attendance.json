@@ -422,13 +422,83 @@
     },
     {
       "date": "2026-10-15",
-      "status": "pending",
-      "symbol": "",
+      "status": "present",
+      "symbol": "○",
       "entry": "08:01",
-      "exit": "",
+      "exit": "17:54",
       "outing": "",
       "note": "",
       "source": "내 출석 기록 · 부산 B반 · 2026-10-15"
+    },
+    {
+      "date": "2026-10-16",
+      "status": "present",
+      "symbol": "○",
+      "entry": "08:11",
+      "exit": "17:55",
+      "outing": "",
+      "note": "",
+      "source": "내 출석 기록 · 부산 B반 · 2026-10-16"
+    },
+    {
+      "date": "2026-10-19",
+      "status": "present",
+      "symbol": "○",
+      "entry": "07:56",
+      "exit": "17:55",
+      "outing": "",
+      "note": "",
+      "source": "내 출석 기록 · 부산 B반 · 2026-10-19"
+    },
+    {
+      "date": "2026-10-20",
+      "status": "present",
+      "symbol": "○",
+      "entry": "08:05",
+      "exit": "17:50",
+      "outing": "",
+      "note": "",
+      "source": "내 출석 기록 · 부산 B반 · 2026-10-20"
+    },
+    {
+      "date": "2026-10-21",
+      "status": "present",
+      "symbol": "○",
+      "entry": "08:03",
+      "exit": "18:00",
+      "outing": "",
+      "note": "",
+      "source": "내 출석 기록 · 부산 B반 · 2026-10-21"
+    },
+    {
+      "date": "2026-10-22",
+      "status": "present",
+      "symbol": "○",
+      "entry": "08:04",
+      "exit": "17:56",
+      "outing": "",
+      "note": "",
+      "source": "내 출석 기록 · 부산 B반 · 2026-10-22"
+    },
+    {
+      "date": "2026-10-23",
+      "status": "present",
+      "symbol": "○",
+      "entry": "08:01",
+      "exit": "17:53",
+      "outing": "",
+      "note": "",
+      "source": "내 출석 기록 · 부산 B반 · 2026-10-23"
+    },
+    {
+      "date": "2026-10-26",
+      "status": "pending",
+      "symbol": "",
+      "entry": "",
+      "exit": "",
+      "outing": "",
+      "note": "오늘 · 입실 확인 전",
+      "source": "내 출석 기록 · 부산 B반 · 2026-10-26"
     }
   ]
 }

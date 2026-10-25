@@ -1,50 +1,43 @@
 # 현재 작업 상태
 
 - 마지막 수정 날짜: 2026-10-26 (Asia/Seoul)
-- 브랜치: `main`. 이번 작업 기준 커밋: `35764d7` (기존 구조를 유지한 흑백 스타일 적용).
-- 병합한 원격 기준: `431fd8aacaad011a5ded588ead4c28c81dafb0f9`. 병합 전 로컬 기준: `c9616da`. `git fetch origin` 후 로컬 앱 카드 커밋4개와 원격 커밋5개를 통합했습니다.
-- 기존 미커밋 소개 문구 수정은 `content.js`, `index.html`에 복원해 미커밋 상태로 보존했습니다. 이번 커밋에는 `index.html`의 동료 감상 추가 부분과 `styles.css`, `PROJECT_CONTEXT.md`만 포함합니다. 기존 소개 문구 변경은 커밋에서 제외합니다.
-- 복구용 브랜치: `codex/before-monochrome-integration` (`c9616da`). 원래 소개 문구 변경은 `.checks/pre-style-user-changes.patch`와 `safety: monochrome integration preexisting tagline changes` stash에도 보관했습니다. 복원 완료했으므로 stash를 다시 적용하지 않습니다.
-- 이전 인계 문서: `.checks/pre-style-local-context.md`, `.checks/pre-style-remote-context.md`. 이번 병합·스타일 변경은 로컬 커밋이며 push·배포는 하지 않았습니다.
+- 브랜치: `main`. 이번 작업 기준 커밋: `1701081` (사이 앱에 동료의 한 줄 감상 추가).
+- 기존 `content.js`, `index.html`의 소개 문구 미커밋 변경2개는 작업 시작 시부터 있었으며 이번에도 그대로 보존하고 커밋에서 제외합니다.
+- 원격은 앞선 작업에서 `431fd8aacaad011a5ded588ead4c28c81dafb0f9`까지 병합했습니다. 이번에는 fetch·원격 검증·push·배포를 실행하지 않았습니다.
 
-## 이번 완료: 사이 앱에 동료의 한 줄 감상 추가
+## 이번 완료: 제출·출석·리추얼 누적 기록 갱신
 
-- `index.html`의 사이 앱 설명과 바로가기 버튼 사이에 굵은 `동료의 한 줄 감상` 제목과 사용자가 제공한 원문 전체를 인용문으로 추가했습니다.
-- 원문: “각자 노래를 신청하고 투표로 골라 함께 듣는 것도, 듣고 난 뒤 감상을 비교해 보는 것도 좋았지만 투표를 적게 받은 노래는 계속 뒤로 밀려 들을 기회가 없을 수도 있다는 점은 아쉬웠습니다.”
-- `styles.css`에 제목14px·굵기700, 인용문14px 및 왼쪽 구분선을 추가했습니다. 앱의 실제 투표·재생 로직은 이 저장소의 변경 범위가 아니며 이번에는 손대지 않았습니다.
-- Node/Playwright 인라인 검사: 1280·390·320px에서 감상 원문 전체 일치, 굵은 제목, 기존 앱 링크 유지, 가로 넘침과 페이지 오류 없음을 확인했습니다. `git diff --check` 통과.
-- 화면: `.checks/app-peer-feedback-{1280,390,320}.png`. 실제 배포는 미확인, push·배포·SQL 미실행. 다음 단계: 로컬 `index.html`의 대표작 → 사이 앱 카드에서 감상을 검토합니다.
-
-## 앞선 완료: 원격 통합과 스타일 적용
-
-- 병합 충돌은 `PROJECT_CONTEXT.md`에만 발생해 현재 상태로 정리했습니다. 원격의 최신 이야기5편·이름 중심 소개·고정 높이 이야기 패널 스크롤 및 포커스·이력서 연결과 Word3개·JavaScript 논문 생성 도구·개인정보 검토 문서를 반영했습니다.
-- 로컬 사이 앱 제목·소개·링크·음표 아이콘 버튼과 부제의 사이 강조를 유지했습니다. 작업 전 미커밋 소개 문구인 “저는 이론을 실제 경험으로 연결하며, 배움의 깊이를 더해가고 싶습니다.”도 보존했습니다.
-- `styles.css`에 Inter/Noto Sans KR 글꼴과 흑백 색상·테두리·둥근 모서리·약한 그림자·버튼 스타일을 적용했습니다. 기존 배치 규칙과 반응형 분기, 패널 스크롤, 기록 명암 구분을 유지했습니다.
-- 글꼴은 Google Fonts에서 불러오며 로드가 안 되면 맑은 고딕/시스템 글꼴로 표시합니다. 프레임워크는 추가하지 않았습니다.
-- 사진은 `assets/profile.png` 원본 그대로이며 흑백 필터를 적용하지 않았습니다. SHA-256: `F04CBFD5C3C403451BEB7A436218937BF6C94CABA7CEE38C948103387272E353`. 브라우저 computed filter는 `none`입니다.
-- 스타일 적용으로 섹션·콘텐츠·기능을 추가하거나 삭제하지 않았습니다. 원격 병합으로 반영된 내용 변경과 이번 CSS 변경을 구분합니다.
+- 사용자가 제공한 2026-10-26 출석표, 제출 현황, `C:/Users/tjsal/Downloads/ritual-history-2026-10-25.json`을 입력했습니다.
+- 주요 입력: `record-input/attendance.json`, `record-input/rituals.json`, `record-input/submissions.json`. 검증 기준일을 맞추기 위해 `record-input/manifest.json`의 asOf도 2026-10-26으로 갱신했습니다. 전체 과정 기간은 2026-08-11~2026-11-12 유지.
+- 출석: 훈련일50일, 인정49일(일반48·공가1), 확정 전1일, 결석0일, 출석률98%. 10/15는 제공된 확정 출석으로 교체하고 10/16~10/26을 제공 표 그대로 반영했습니다. 10/26의 입퇴실 시각은 빈 문자열이며 확정 전입니다. 제공되지 않은 휴일/날짜를 만들지 않았습니다.
+- 리추얼: 첨부 JSON의 days를 ritualDays로 변환하고 날짜별 source를 추가했습니다. 2026-08-11~2026-10-25의 71일, 아침71회·마무리71회·총142회. 모든 날짜·open·close 원문은 첨부 JSON과 객체 비교로 일치함을 확인했습니다. 파일에 이미 있는 `(이름 가림)`은 임의로 복원하지 않았으며 일반 단어가 함께 가려진 부분도 원문 그대로 유지했습니다.
+- 제출: T01~T11과 BR-A, 총12건·최종 확인 완료12건. T03·T05는 제공 목록 중 마지막 제출만 유지했습니다. BR-A는 2026-10-16 11:09 제출·첨부명 record-updater.zip으로 source에 기록했습니다. 결과 주소 보기 표시는 있으나 실제 URL과 제출 본문은 제공되지 않았으므로 추정하지 않았습니다. body는 빈 문자열로 두어 T01~T11의 기존 제출 본문을 유지하고 BR-A는 본문 미제공 안내를 표시합니다.
+- 입력 도구가 T숫자 코드만 허용하던 제약을 `scripts/import_records.js`에서 T01 또는 BR-A 형식으로 확장했습니다. BR- 뒤 영문 대문자 한 글자만 허용하며 기존 코드 검증은 유지합니다. `scripts/test_import_records.js`에 정상 BR-A 집계·표시 및 잘못된 코드 거절 검사를 추가하고 `docs/RECORD_IMPORT.md`를 갱신했습니다.
+- 개인정보 검토: 첨부는 peerNamesMasked=true이며 구조화된 동료명은 가려져 있습니다. 이름형 후보는 본인 이름으로 확인했고 일반 연락처·비밀값 검증도 통과했습니다. privacyReviewed=true는 현재 입력 검토 후 유지했습니다.
+- `node scripts/import_records.js --preview`로 집계를 검토한 뒤 `node scripts/import_records.js --yes`로 기존 승인 장면을 유지해 반영했습니다. 새 후보 장면을 자동 채택하지 않았습니다.
+- 사이트 데이터는 `data/records-import.js`, 검토·결과·승인 기록은 `generated/`에 갱신했습니다. 두 records-import.js의 바이트 일치와 이전/현재 ritualExcerpt 객체 일치를 확인했습니다.
 
 ## 검사와 실제 결과
 
-- `node --check app.js`, `node --check content.js`, `node --check records-ui.js`, `node --check scripts/build_paper.js`: 통과.
-- `node .checks/verify-monochrome.cjs`: 통과. 로컬 Chrome headless의 1280·800·641·640·390·320px에서 원본 사진 로드/해시/필터 없음, 소개 문구, 섹션 순서, 최신 이야기5편 선택과 패널 스크롤, 키보드 Enter 선택, 기록 모달3개, 논문 모달, Word 링크3개와 파일 존재, 사이 앱 URL, 가로 넘침/페이지 오류 없음 확인.
-- `.checks/monochrome-{1280,800,641,640,390,320}.png` 생성. 모바일 화면 시각 검토 완료. `.checks/`는 Git 제외 임시 검증 자료입니다.
-- `node --test scripts/test_import_records.js`: 정상 권한 재실행에서 33개 전부 통과. 첫 샌드박스 실행은 임시 파일 쓰기 EPERM으로 일부 실패했으며 코드 수정 없이 권한을 허용한 재실행에서 통과했습니다.
-- 첫 임시 UI 검사는 옛 이야기6편 고정값과 file URL을 파일 경로로 비교한 검사 가정 때문에 실패했습니다. 최신 이야기5편과 file URL 변환을 반영한 최종 검사에서 통과했습니다. 서비스 코드를 해당 검사에 맞춰 변경하지 않았습니다.
-- `git diff --check`: 통과. 충돌 미해결 파일 없음. 병합 직후 `git rev-list --left-right --count HEAD...origin/main`은 `5 0`으로 확인했습니다.
-- 실제 Supabase·배포 사이트는 미확인, SQL 미실행. 이번 검사는 로컬 검증이며 운영 성공을 의미하지 않습니다.
+- `node .checks/update-records-20261026.cjs`: 입력 변환, 출석50·인정49·98%, 리추얼71·142회, 제출12건, 첨부 리추얼 원문 일치 검증 통과. 이 스크립트는 단발성 입력 변환용이므로 다시 실행하지 않습니다.
+- `node scripts/import_records.js --preview`, `node scripts/import_records.js --yes`: 성공.
+- `node --check scripts/import_records.js`, `node --check scripts/test_import_records.js`: 통과.
+- `node --test scripts/test_import_records.js`: 34개 전부 통과. 임시 폴더 생성·수정이 가능한 정상 로컬 권한으로 실행했습니다.
+- `node .checks/verify-updated-records.cjs`: 통과. Chrome headless 로컬 file://의 1280·390·320px에서 출석98%/50/49, 리추얼71/142, 제출12건, BR-A/T03/T05 버튼 각1개, BR-A 모달 제목/확인 상태, 기준일, 컬러 사진, 가로 넘침/페이지 오류 없음 확인. 이전 승인 장면 유지와 생성/사이트 JS 바이트 일치도 확인했습니다.
+- 첫 임시 UI 검사는 모달 제목에 과제 코드가 들어간다고 가정해 실패했습니다. 기존 UI의 실제 제목 `Studio 마지막 과제 A`를 검사하도록 수정한 최종 검사에서 통과했으며 서비스 표시 코드는 바꾸지 않았습니다.
+- 화면: `.checks/updated-records-{1280,390,320}.png`. `git diff --check` 통과.
+- 실제 배포 사이트·Supabase·제출 시스템에서 상태를 직접 확인하지 않았습니다. 제출 완료 상태는 사용자가 제공한 기록을 반영한 것입니다. SQL·push·배포 미실행.
 
-## 현재 파일과 실행 명령
+## 유지한 사이트 상태와 복구 자료
 
-- 화면: `index.html`, `styles.css`, `app.js`, `records-ui.js`, `paper-view.js`. 콘텐츠/기록: `content.js`, `data/records-history.js`, `data/records-import.js`.
-- Word: `assets/documents/resume.docx`, `assets/documents/self-introduction.docx`, `assets/documents/project-experience.docx`. 직접 편집 파일이며 삭제된 옛 생성기로 덮어쓰지 않습니다.
-- 논문 갱신: `assets/papers/t10-paper.md` 편집 후 `node scripts/build_paper.js`.
-- 기록 갱신: `node scripts/import_records.js --preview` → 검토 후 `node scripts/import_records.js`. 검사: `node --test scripts/test_import_records.js`. 패키징: `node scripts/package_records.js`. 상세 규칙은 `docs/RECORD_IMPORT.md`.
+- 앞선 흑백 UI 스타일, 원본 컬러 사진, 최신 이야기5편, Word3개, 사이 앱 카드/동료 감상, 사용자 소개 문구를 유지했습니다. 이번에는 화면 HTML/CSS/동작 코드를 수정하지 않았습니다.
+- 이전 입력4개와 사이트 데이터·승인 장면은 `.checks/records-before-20261026/`에 보관했습니다. `.checks/`는 Git 제외 임시 자료입니다.
+- 이전 병합 복구 브랜치: `codex/before-monochrome-integration` (`c9616da`). 이전 소개 문구 안전 사본은 `safety: monochrome integration preexisting tagline changes` stash에도 있습니다. 이미 소개 문구를 복원했으므로 다시 적용하지 않습니다.
 
-## 남은 항목과 다음 단계
+## 실행 명령과 다음 단계
 
-1. `git status --short`로 기존 소개 문구의 미커밋 변경2개를 확인합니다. 사용자가 보존한 변경이며 임의로 되돌리지 않습니다.
-2. 로컬 `index.html`을 열어 컬러 사진과 스타일을 검토합니다. 스타일 재검사는 `node .checks/verify-monochrome.cjs`로 실행합니다.
-3. 공개 반영 전 원격 변경을 다시 확인하고, 사용자 지시에 따라 push·배포 후 실제 브라우저 표시와 다운로드를 확인합니다. 직접 push하지 않습니다.
-4. Word 최종 페이지 배치는 실제 Word에서 확인해야 합니다. 이전 LibreOffice 렌더러는 soffice.exe 부재로 완료되지 않았습니다.
-5. `docs/PRIVACY_REVIEW.md`의 배포 전 검토 사항을 확인합니다. 이번에는 제출물 전체 공식 평가를 수행하지 않았습니다.
+1. 로컬 `index.html` 새로고침 → 13주간의 기록에서 출석98%·리추얼142회·과제12건 및 상세 모달을 확인합니다. 재검사는 `node .checks/verify-updated-records.cjs`.
+2. 다음 누적 자료도 record-input의 전체 내역을 갱신하고 manifest.asOf를 자료 확인 기준일로 맞춥니다. `node scripts/import_records.js --preview` → `node scripts/import_records.js`로 반영합니다. 기존 장면 유지는 `--yes`, 새 후보 채택은 별도 명시 선택입니다. 상세 형식은 `docs/RECORD_IMPORT.md`.
+3. 사용자 요청이 있으면 `node scripts/package_records.js`로 최신 입력·소스를 포함한 장치 ZIP을 재생성합니다. 이번에는 ZIP을 재생성하지 않았으므로 기존 deliverables의 ZIP은 이번 입력 갱신 이전 버전입니다. BR-A 제출 기록의 파일명은 실제로 제출했던 record-updater.zip을 그대로 유지합니다.
+4. 실제 공개 반영은 별도 배포가 필요합니다. 공개 전 원격 차이를 다시 확인하고, 사용자 지시에 따라 push·배포 후 브라우저 표시를 확인합니다. 직접 push하지 않습니다.
+5. Word는 `assets/documents/`의 직접 편집 파일을 사용합니다. 논문 수정 후에는 `node scripts/build_paper.js`로 표시 데이터를 갱신합니다. 이번에는 Word 최종 배치·전체 제출물 공식 평가를 수행하지 않았습니다.

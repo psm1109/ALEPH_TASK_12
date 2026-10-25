@@ -38,6 +38,20 @@ function fixture(t) {
 }
 function success(process) { assert.equal(process.status, 0, process.stderr || process.error?.message); }
 
+test("마지막 과제 BR-A는 기존 과제와 함께 집계·표시하고 잘못된 코드는 거절", t => {
+  const f = fixture(t);
+  const submissions = f.read("submissions").submissions;
+  const finalTask = { code: "BR-A", date: "2026-10-12", status: "최종 확인 완료", title: "Studio 마지막 과제 A", body: "", source: "검사용 마지막 과제" };
+  f.write("submissions", { submissions: [...submissions, finalTask] });
+  success(f.cli(["--yes"]));
+  assert.equal(f.publicData().metrics.submissions, 2);
+  assert.deepEqual(f.publicData().submissions.map(row => row.code), ["T01", "BR-A"]);
+  for (const code of ["BR-", "BR-AA", "br-a", "BR-A<script>", "T1"]) {
+    f.write("submissions", { submissions: [{ ...finalTask, code }] });
+    assert.throws(() => build(f.inputs), /코드는 T01 또는 BR-A 형식/);
+  }
+});
+
 test("새 폴더에서 다른 cwd로 두 번 실행해 같은 결과", t => {
   const f = fixture(t); fs.cpSync(path.join(ROOT, "scripts"), path.join(f.site, "scripts"), { recursive: true, filter: source => !source.includes("__pycache__") });
   const run = () => spawnSync(process.execPath, [path.join(f.site, "scripts/import_records.js"), "--yes"], { cwd: f.root, encoding: "utf8" });
