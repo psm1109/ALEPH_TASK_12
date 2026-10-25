@@ -1,13 +1,21 @@
 # 현재 작업 상태
 
 - 마지막 수정 날짜: 2026-10-26 (Asia/Seoul)
-- 브랜치: `main`. 스타일 작업 기준 커밋: `0a68857` (원격/로컬 병합).
+- 브랜치: `main`. 이번 작업 기준 커밋: `35764d7` (기존 구조를 유지한 흑백 스타일 적용).
 - 병합한 원격 기준: `431fd8aacaad011a5ded588ead4c28c81dafb0f9`. 병합 전 로컬 기준: `c9616da`. `git fetch origin` 후 로컬 앱 카드 커밋4개와 원격 커밋5개를 통합했습니다.
-- 기존 미커밋 소개 문구 수정은 `content.js`, `index.html`에 복원해 미커밋 상태로 보존했습니다. 이번 스타일 커밋에는 `styles.css`, `PROJECT_CONTEXT.md`만 포함합니다.
+- 기존 미커밋 소개 문구 수정은 `content.js`, `index.html`에 복원해 미커밋 상태로 보존했습니다. 이번 커밋에는 `index.html`의 동료 감상 추가 부분과 `styles.css`, `PROJECT_CONTEXT.md`만 포함합니다. 기존 소개 문구 변경은 커밋에서 제외합니다.
 - 복구용 브랜치: `codex/before-monochrome-integration` (`c9616da`). 원래 소개 문구 변경은 `.checks/pre-style-user-changes.patch`와 `safety: monochrome integration preexisting tagline changes` stash에도 보관했습니다. 복원 완료했으므로 stash를 다시 적용하지 않습니다.
 - 이전 인계 문서: `.checks/pre-style-local-context.md`, `.checks/pre-style-remote-context.md`. 이번 병합·스타일 변경은 로컬 커밋이며 push·배포는 하지 않았습니다.
 
-## 이번 완료
+## 이번 완료: 사이 앱에 동료의 한 줄 감상 추가
+
+- `index.html`의 사이 앱 설명과 바로가기 버튼 사이에 굵은 `동료의 한 줄 감상` 제목과 사용자가 제공한 원문 전체를 인용문으로 추가했습니다.
+- 원문: “각자 노래를 신청하고 투표로 골라 함께 듣는 것도, 듣고 난 뒤 감상을 비교해 보는 것도 좋았지만 투표를 적게 받은 노래는 계속 뒤로 밀려 들을 기회가 없을 수도 있다는 점은 아쉬웠습니다.”
+- `styles.css`에 제목14px·굵기700, 인용문14px 및 왼쪽 구분선을 추가했습니다. 앱의 실제 투표·재생 로직은 이 저장소의 변경 범위가 아니며 이번에는 손대지 않았습니다.
+- Node/Playwright 인라인 검사: 1280·390·320px에서 감상 원문 전체 일치, 굵은 제목, 기존 앱 링크 유지, 가로 넘침과 페이지 오류 없음을 확인했습니다. `git diff --check` 통과.
+- 화면: `.checks/app-peer-feedback-{1280,390,320}.png`. 실제 배포는 미확인, push·배포·SQL 미실행. 다음 단계: 로컬 `index.html`의 대표작 → 사이 앱 카드에서 감상을 검토합니다.
+
+## 앞선 완료: 원격 통합과 스타일 적용
 
 - 병합 충돌은 `PROJECT_CONTEXT.md`에만 발생해 현재 상태로 정리했습니다. 원격의 최신 이야기5편·이름 중심 소개·고정 높이 이야기 패널 스크롤 및 포커스·이력서 연결과 Word3개·JavaScript 논문 생성 도구·개인정보 검토 문서를 반영했습니다.
 - 로컬 사이 앱 제목·소개·링크·음표 아이콘 버튼과 부제의 사이 강조를 유지했습니다. 작업 전 미커밋 소개 문구인 “저는 이론을 실제 경험으로 연결하며, 배움의 깊이를 더해가고 싶습니다.”도 보존했습니다.
