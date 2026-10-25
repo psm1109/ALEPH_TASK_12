@@ -175,6 +175,8 @@ body.modal-open { overflow: hidden; }
 .paper-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 14px; }
 .paper-actions > :is(button, a) { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 16px; border: 1px solid #999; border-radius: 3px; background: #fff; color: var(--ink); font: inherit; line-height: 1.5; text-decoration: none; }
 .paper-actions > :is(button, a):hover { background: var(--panel); border-color: var(--ink); }
+.app-actions > a { gap: 8px; }
+.app-actions > a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 .paper-view-button:disabled { opacity: .45; cursor: default; }
 .paper-view-button:focus-visible, .paper-table-scroll:focus-visible { outline: 2px solid #111; outline-offset: 3px; }
 .paper-modal { width: min(1000px, calc(100% - 32px)); }
