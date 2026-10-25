@@ -169,8 +169,9 @@ body.modal-open { overflow: hidden; }
 .app-project-title strong { font-weight: 700; }
 .status { display: block; color: #777; font-size: 14px; margin-top: 15px; }
 .project a, .document a { text-decoration: underline; text-underline-offset: 4px; }
-.paper-project .paper-subtitle { margin-top: 14px; color: var(--ink); font-weight: 600; }
-.paper-description { margin-top: 6px; font-size: 14px; }
+.project .project-subtitle { margin-top: 14px; color: var(--ink); }
+.paper-project .paper-subtitle { font-weight: 600; }
+.project-description { margin-top: 6px; font-size: 14px; }
 .paper-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 14px; }
 .paper-actions > :is(button, a) { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 16px; border: 1px solid #999; border-radius: 3px; background: #fff; color: var(--ink); font: inherit; line-height: 1.5; text-decoration: none; }
 .paper-actions > :is(button, a):hover { background: var(--panel); border-color: var(--ink); }
