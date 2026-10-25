@@ -171,18 +171,17 @@ body.modal-open { overflow: hidden; }
 @media (max-width: 640px) { .submission-list { grid-template-columns: minmax(0, 1fr); gap: 24px; } }
 .caption { color: var(--muted); font-size: 14px; }
 .projects { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
-.project { padding: 22px 24px; border: 1px solid var(--line); border-radius: 4px; }
+.project { display: flex; flex-direction: column; padding: 22px 24px; border: 1px solid var(--line); border-radius: 4px; }
 .app-project-title { font-weight: 400; }
 .app-project-title strong { font-weight: 700; }
-.app-peer-feedback { margin-top: 20px; }
-.app-peer-feedback h4 { margin: 0 0 8px; font-size: 14px; font-weight: 700; }
-.app-peer-feedback blockquote { margin: 0; padding-left: 14px; border-left: 2px solid var(--line); font-size: 14px; }
 .status { display: block; color: #777; font-size: 14px; margin-top: 15px; }
 .project a, .document a { text-decoration: underline; text-underline-offset: 4px; }
 .project .project-subtitle { margin-top: 14px; color: var(--ink); }
 .paper-project .paper-subtitle { font-weight: 600; }
-.project-description { margin-top: 6px; font-size: 14px; }
+.project-description { margin-top: 6px; margin-bottom: 22px; font-size: 14px; }
 .paper-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 14px; }
+/* 본문 길이가 달라도 같은 행의 구분선과 버튼은 카드 하단에 맞춥니다. */
+.project > .paper-actions { margin-top: auto; }
 .paper-actions > :is(button, a) { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 16px; border: 1px solid #999; border-radius: 3px; background: #fff; color: var(--ink); font: inherit; line-height: 1.5; text-decoration: none; }
 .paper-actions > :is(button, a):hover { background: var(--panel); border-color: var(--ink); }
 .app-actions > a { gap: 8px; }

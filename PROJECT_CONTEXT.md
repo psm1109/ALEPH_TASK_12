@@ -1,11 +1,19 @@
 # 현재 작업 상태
 
 - 마지막 수정 날짜: 2026-10-26 (Asia/Seoul)
-- 브랜치: `main`. 이번 작업 기준 커밋: `1701081` (사이 앱에 동료의 한 줄 감상 추가).
-- 기존 `content.js`, `index.html`의 소개 문구 미커밋 변경2개는 작업 시작 시부터 있었으며 이번에도 그대로 보존하고 커밋에서 제외합니다.
+- 브랜치: `main`. 이번 작업 기준 커밋: `bd7e055` (한 줄 소개 수정).
+- 이번 커밋 작성 시작 시 `PROJECT_CONTEXT.md`, `index.html`, `styles.css`에 미커밋 변경이 있었습니다. 현재 차이인 카드 하단 정렬과 동료 감상 삭제를 함께 커밋합니다. 기존 소개 문구는 그대로 유지합니다.
 - 원격은 앞선 작업에서 `431fd8aacaad011a5ded588ead4c28c81dafb0f9`까지 병합했습니다. 이번에는 fetch·원격 검증·push·배포를 실행하지 않았습니다.
 
-## 이번 완료: 제출·출석·리추얼 누적 기록 갱신
+## 이번 완료: 앱 카드 동료 감상 삭제와 버튼 정렬 커밋
+
+- 사용자 요청으로 `index.html`의 사이 앱 카드에서 `동료의 한 줄 감상` 제목과 인용문 전체를 삭제했습니다. `styles.css`의 사용하지 않는 `.app-peer-feedback` 규칙3개도 제거했습니다.
+- 기존 카드 하단 버튼 정렬, 앱 설명과 링크, 다른 리추얼의 동료 피드백, 소개 문구·사진·기록은 유지했습니다.
+- Node/Playwright 인라인 검사: 1280·390·320px에서 감상 요소 제거, 앱 링크 유지, 가로 넘침 없음 확인. `git diff --check` 통과.
+- 주요 파일: `index.html`, `styles.css`, `PROJECT_CONTEXT.md`. push·배포·SQL 미실행, 실제 배포 브라우저는 미확인입니다.
+- 다음 단계: 로컬 `index.html` → 대표작에서 감상이 빠진 사이 앱 카드를 확인합니다. 앞선 `.checks/project-actions-aligned-*.png`는 감상 삭제 전 화면입니다.
+
+## 앞선 완료: 제출·출석·리추얼 누적 기록 갱신
 
 - 사용자가 제공한 2026-10-26 출석표, 제출 현황, `C:/Users/tjsal/Downloads/ritual-history-2026-10-25.json`을 입력했습니다.
 - 주요 입력: `record-input/attendance.json`, `record-input/rituals.json`, `record-input/submissions.json`. 검증 기준일을 맞추기 위해 `record-input/manifest.json`의 asOf도 2026-10-26으로 갱신했습니다. 전체 과정 기간은 2026-08-11~2026-11-12 유지.
