@@ -9,7 +9,7 @@ window.PORTFOLIO_CONTENT = {
     "https://aleph-task-06.vercel.app/": "assets/submissions/t06.jpg"
   },
   name: "박선민",
-  tagline: "저는 이론을 실제 경험으로 연결하며 배움의 깊이를 더하고, 소통과 배려를 통해 신뢰를 쌓아가는 사람입니다.",
+  tagline: "저는 이론을 실제 경험으로 연결하며 배움의 깊이를 더하고, 소통과 배려를 통해 신뢰를 쌓아가고자 하는 사람입니다.",
   // 처음 표시할 장면입니다. JSON 형식을 유지하세요. 실행 중 승인한 장면은 records-import.js가 우선합니다.
   ritualExcerpt: {
     "title": "어려움을 겪는 동료에게 먼저 다가가다",
