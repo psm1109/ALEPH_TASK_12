@@ -1,17 +1,19 @@
 # 현재 작업 상태
 
-- 마지막 수정 날짜: 2026-10-26 (Asia/Seoul)
-- 브랜치: `main`. 이번 작업 기준 커밋: `bd7e055` (한 줄 소개 수정).
-- 이번 커밋 작성 시작 시 `PROJECT_CONTEXT.md`, `index.html`, `styles.css`에 미커밋 변경이 있었습니다. 현재 차이인 카드 하단 정렬과 동료 감상 삭제를 함께 커밋합니다. 기존 소개 문구는 그대로 유지합니다.
-- 원격은 앞선 작업에서 `431fd8aacaad011a5ded588ead4c28c81dafb0f9`까지 병합했습니다. 이번에는 fetch·원격 검증·push·배포를 실행하지 않았습니다.
+- 마지막 수정 날짜: 2026-11-04 (Asia/Seoul)
+- 브랜치: `main`. 이번 작업 기준 커밋: `54aa73b` (`style: 대표작 카드 정렬`).
+- 이력서 교체 작업 시작 시 작업 트리는 깨끗했습니다. 사용자 요청으로 이력서와 이 문서를 `docs: 사용자 제공 이력서 파일로 교체` 커밋에 함께 기록합니다. 현재 커밋 해시는 `git log -1 --oneline`으로 확인합니다.
+- 이번에는 fetch·원격 검증·push·배포·SQL을 실행하지 않았습니다. 실제 Supabase 및 배포 환경은 미확인입니다.
 
-## 이번 완료: 앱 카드 동료 감상 삭제와 버튼 정렬 커밋
+## 이번 완료: 사용자 제공 이력서 파일로 교체
 
-- 사용자 요청으로 `index.html`의 사이 앱 카드에서 `동료의 한 줄 감상` 제목과 인용문 전체를 삭제했습니다. `styles.css`의 사용하지 않는 `.app-peer-feedback` 규칙3개도 제거했습니다.
-- 기존 카드 하단 버튼 정렬, 앱 설명과 링크, 다른 리추얼의 동료 피드백, 소개 문구·사진·기록은 유지했습니다.
-- Node/Playwright 인라인 검사: 1280·390·320px에서 감상 요소 제거, 앱 링크 유지, 가로 넘침 없음 확인. `git diff --check` 통과.
-- 주요 파일: `index.html`, `styles.css`, `PROJECT_CONTEXT.md`. push·배포·SQL 미실행, 실제 배포 브라우저는 미확인입니다.
-- 다음 단계: 로컬 `index.html` → 대표작에서 감상이 빠진 사이 앱 카드를 확인합니다. 앞선 `.checks/project-actions-aligned-*.png`는 감상 삭제 전 화면입니다.
+- `C:/Users/tjsal/Downloads/resume.docx`를 `assets/documents/resume.docx`로 그대로 복사했습니다. 문서 내용·서식은 별도로 편집하지 않았습니다.
+- 기존 `index.html`의 Word 다운로드 링크가 교체 경로를 가리키므로 HTML 수정은 필요하지 않았습니다. 다른 문서와 사이트 동작에는 변경이 없습니다.
+- 주요 수정 파일: `assets/documents/resume.docx`, `PROJECT_CONTEXT.md`.
+- PowerShell `System.IO.Compression.ZipFile.OpenRead`로 원본의 `word/document.xml` 존재를 확인했습니다. `Get-FileHash -Algorithm SHA256`으로 원본과 교체 파일의 해시 일치를 확인했습니다.
+- `rg -n 'resume\.docx' index.html scripts assets -g '!*.docx'`로 다운로드 경로를 확인했습니다. `git diff --check` 통과. 커밋 직전에도 변경 파일 두 개와 공백 검사를 다시 확인했습니다.
+- Word 화면 배치, 문서 내용·개인정보 검토 및 실제 배포 다운로드는 확인하지 않았습니다. 이번 검사는 파일 교체의 정확성에 한정합니다. 기존 코드 테스트는 재실행하지 않았습니다.
+- 다음 단계: 로컬 `index.html`의 이력서 Word 다운로드로 파일을 열어 내용을 확인합니다. 공개 반영 전 문서의 공개 범위를 확인하고 별도 배포가 필요합니다. 직접 push하지 않습니다.
 
 ## 앞선 완료: 제출·출석·리추얼 누적 기록 갱신
 
@@ -38,7 +40,7 @@
 
 ## 유지한 사이트 상태와 복구 자료
 
-- 앞선 흑백 UI 스타일, 원본 컬러 사진, 최신 이야기5편, Word3개, 사이 앱 카드/동료 감상, 사용자 소개 문구를 유지했습니다. 이번에는 화면 HTML/CSS/동작 코드를 수정하지 않았습니다.
+- 앞선 흑백 UI 스타일, 원본 컬러 사진, 최신 이야기5편, 사이 앱 카드, 사용자 소개 문구를 유지했습니다. 사이 앱 카드의 동료 감상은 앞선 작업에서 삭제된 상태입니다. 이번에는 Word3개 중 이력서만 교체했으며 화면 HTML/CSS/동작 코드를 수정하지 않았습니다.
 - 이전 입력4개와 사이트 데이터·승인 장면은 `.checks/records-before-20261026/`에 보관했습니다. `.checks/`는 Git 제외 임시 자료입니다.
 - 이전 병합 복구 브랜치: `codex/before-monochrome-integration` (`c9616da`). 이전 소개 문구 안전 사본은 `safety: monochrome integration preexisting tagline changes` stash에도 있습니다. 이미 소개 문구를 복원했으므로 다시 적용하지 않습니다.
 
