@@ -9,7 +9,7 @@ window.PORTFOLIO_CONTENT = {
     "https://aleph-task-06.vercel.app/": "assets/submissions/t06.jpg"
   },
   name: "박선민",
-  tagline: "저는 이론을 실제 경험으로 연결하며 배움의 깊이를 더하고, 소통과 배려를 통해 신뢰를 쌓아가고자 하는 사람입니다.",
+  tagline: "저는 직접 해 보면서 빠르게 학습하고, 협업할 때는 소통과 배려를 통해 신뢰를 쌓아가고자 하는 사람입니다.",
   // 처음 표시할 장면입니다. JSON 형식을 유지하세요. 실행 중 승인한 장면은 records-import.js가 우선합니다.
   ritualExcerpt: {
     "title": "어려움을 겪는 동료에게 먼저 다가가다",
@@ -135,7 +135,7 @@ window.PORTFOLIO_CONTENT = {
   },
   paper: { title: "AI와 함께 쓰는 첫 논문 - 가설에서 결론까지", summary: "음악 청취 데이터 기반 성격 특성 분석", description: "음향·가사 특성의 상관관계 및 예측 성능 비교", url: "assets/papers/t10-paper.md", filename: "성격 특성과 청취 음악의 음향·가사 특성의 관계.md" },
   documents: [
-    { title: "이력서", url: "assets/documents/resume.docx", filename: "이력서_박선민.docx", note: "(추후 보완 예정)" },
+    { title: "이력서", url: "assets/documents/resume.docx", filename: "이력서_박선민.docx" },
     { title: "자기소개서", url: "assets/documents/self-introduction.docx" },
     { title: "경력기술서", url: "assets/documents/project-experience.docx" }
   ],
