@@ -242,8 +242,9 @@
   document.getElementById("contact-link").replaceChildren(link(data.contact.label, data.contact.url, true));
   const records = data.records;
   if (records) {
-    const { submissions } = records;
-    window.initRecordsUI(records, openModal);
+    // 이 사이트가 BR-A 결과물이므로 다른 제출물만 목록과 집계에 표시합니다.
+    const submissions = records.submissions.filter(item => item.code !== "BR-A");
+    window.initRecordsUI({ ...records, submissions }, openModal);
     text("submission-list-title", `제출 과제 ${submissions.length}건`);
     const groups = new Map();
     for (const item of submissions) {
