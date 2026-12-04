@@ -110,12 +110,14 @@ p { margin: 0; }
 .submission-preview { position: relative; display: block; width: 100%; aspect-ratio: 8 / 5; overflow: hidden; border: 1px solid #e4e4e4; border-radius: 5px; background: var(--panel); }
 .submission-preview-fallback { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; color: var(--muted); }
 .submission-preview-fallback b { font-size: 34px; font-weight: 500; letter-spacing: -1px; color: var(--ink); }
-.submission-preview-empty .submission-preview-fallback b { font-size: clamp(22px, 5vw, 28px); }
 .submission-preview-fallback small { font-size: 13px; }
 .submission-preview img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
 .submission-preview:hover { outline: 1px solid var(--ink); }
 .submission-tasks { display: flex; flex-wrap: wrap; gap: 8px; }
-.submission-task { display: flex; }
+.submission-text-only { margin-top: 24px; }
+.submission-text-only h3 { font-size: 17px; margin-bottom: 10px; }
+.submission-text-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.submission-text-list li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding: 12px 0; border-bottom: 1px solid var(--line); }
 .submission-destination { font-size: 14px; color: var(--muted); }
 .submission-view { font: inherit; font-size: 13px; text-align: left; color: var(--ink); border: 1px solid #e4e4e4; border-radius: 4px; padding: 6px 10px; background: #fff; cursor: pointer; }
 .submission-view:hover { background: var(--panel); border-color: #999; }

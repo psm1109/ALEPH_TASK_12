@@ -246,63 +246,62 @@
     const submissions = records.submissions.filter(item => item.code !== "BR-A");
     window.initRecordsUI({ ...records, submissions }, openModal);
     text("submission-list-title", `제출 과제 ${submissions.length}건`);
+    const submissionButton = item => {
+      const view = document.createElement("button"); view.type = "button";
+      view.textContent = `${item.code} 제출 내용`;
+      view.className = "submission-view";
+      view.setAttribute("aria-haspopup", "dialog");
+      view.setAttribute("aria-controls", "submission-modal");
+      view.addEventListener("click", () => openSubmission(item.code, view));
+      return view;
+    };
     const groups = new Map();
+    const textOnly = [];
     for (const item of submissions) {
       const url = submissionUrl(data.submissionContents?.[item.code]);
-      // 같은 결과물 주소만 묶고 URL 없는 과제는 개별 제출로 보존합니다.
-      const key = url || item.code;
-      if (!groups.has(key)) groups.set(key, { url, items: [] });
-      groups.get(key).items.push(item);
+      if (!url) {
+        textOnly.push(item);
+        continue;
+      }
+      if (!groups.has(url)) groups.set(url, []);
+      groups.get(url).push(item);
     }
-    document.getElementById("submission-list").replaceChildren(...[...groups.values()].map(({ url, items }) => {
+    document.getElementById("submission-gallery").hidden = groups.size === 0;
+    document.getElementById("submission-list").replaceChildren(...[...groups].map(([url, items]) => {
       const row = document.createElement("li");
       const codes = items.map(item => item.code).join(" · ");
-      const preview = document.createElement(url ? "a" : "div");
+      const preview = document.createElement("a");
       preview.className = "submission-preview";
-      if (!url) preview.classList.add("submission-preview-empty");
-      if (url) {
-        preview.href = url; preview.target = "_blank"; preview.rel = "noopener noreferrer";
-        preview.setAttribute("aria-label", `${codes} 결과물 열기 (새 탭)`);
-      }
+      preview.href = url; preview.target = "_blank"; preview.rel = "noopener noreferrer";
+      preview.setAttribute("aria-label", `${codes} 결과물 열기 (새 탭)`);
       const fallback = document.createElement("span"); fallback.className = "submission-preview-fallback";
-      const code = document.createElement("b"); code.textContent = url ? codes : items[0].title || `Studio 과제 ${items[0].code.slice(1)}`;
-      fallback.append(code);
-      if (url) {
-        const hint = document.createElement("small"); hint.textContent = "결과물 열기 ↗";
-        fallback.append(hint);
-      }
+      const code = document.createElement("b"); code.textContent = codes;
+      const hint = document.createElement("small"); hint.textContent = "결과물 열기 ↗";
+      fallback.append(code, hint);
       preview.append(fallback);
-      const thumbnail = url && data.submissionPreviews?.[url];
+      const thumbnail = data.submissionPreviews?.[url];
       if (thumbnail) {
         const image = document.createElement("img");
         image.alt = ""; image.loading = "lazy"; image.width = 1280; image.height = 800;
         image.addEventListener("error", () => image.remove(), { once: true });
         image.src = thumbnail; preview.append(image);
       }
-      row.append(preview);
-      if (url) {
-        const destination = link(`${new URL(url).hostname} ↗`, url);
-        destination.className = "submission-destination";
-        destination.target = "_blank"; destination.rel = "noopener noreferrer";
-        destination.setAttribute("aria-label", `${codes} 결과물: ${new URL(url).hostname} (새 탭)`);
-        row.append(destination);
-      } else {
-        const unavailable = document.createElement("span"); unavailable.className = "submission-destination";
-        unavailable.textContent = "등록된 URL이 없습니다";
-        row.append(unavailable);
-      }
+      const hostname = new URL(url).hostname;
+      const destination = link(`${hostname} ↗`, url);
+      destination.className = "submission-destination";
+      destination.target = "_blank"; destination.rel = "noopener noreferrer";
+      destination.setAttribute("aria-label", `${codes} 결과물: ${hostname} (새 탭)`);
       const tasks = document.createElement("div"); tasks.className = "submission-tasks";
-      for (const item of items) {
-        const task = document.createElement("div"); task.className = "submission-task";
-        const view = document.createElement("button"); view.type = "button";
-        view.textContent = `${item.code} 제출 내용`;
-        view.className = "submission-view";
-        view.setAttribute("aria-haspopup", "dialog");
-        view.setAttribute("aria-controls", "submission-modal");
-        view.addEventListener("click", () => openSubmission(item.code, view));
-        task.append(view); tasks.append(task);
-      }
-      row.append(tasks);
+      tasks.append(...items.map(submissionButton));
+      row.append(preview, destination, tasks);
+      return row;
+    }));
+    document.getElementById("submission-text-only").hidden = textOnly.length === 0;
+    document.getElementById("submission-text-list").replaceChildren(...textOnly.map(item => {
+      const row = document.createElement("li");
+      const title = document.createElement("strong");
+      title.textContent = item.title || `Studio 과제 ${item.code.slice(1)}`;
+      row.append(title, submissionButton(item));
       return row;
     }));
     text("record-source", records.source);

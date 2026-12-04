@@ -60,11 +60,9 @@
         <dialog class="submission-modal" id="submission-list-modal" aria-labelledby="submission-list-title">
           <div class="submission-modal-header"><h2 id="submission-list-title">제출 과제 11건</h2><button type="button" class="submission-modal-close" id="submission-list-close" autofocus>닫기</button></div>
           <div class="submission-modal-body">
+          <div id="submission-gallery">
           <p class="caption">같은 결과물 주소의 과제는 하나로 묶었습니다. 이미지를 누르면 결과물이 새 탭으로 열립니다. 미리보기는 2026년 10월 15일의 화면으로, 제출 당시와 다를 수 있습니다.</p>
           <ul class="submission-list" id="submission-list">
-            <li><strong>T11 · Studio 과제 11</strong><span>10월 7일 오후 02:42 제출 · 최종 확인 완료</span><button type="button" class="submission-view" aria-haspopup="dialog" aria-controls="submission-modal" disabled>T11 제출 내용 보기</button></li>
-            <li><strong>T10 · Studio 과제 10</strong><span>10월 7일 오전 01:03 제출 · 최종 확인 완료</span><button type="button" class="submission-view" aria-haspopup="dialog" aria-controls="submission-modal" disabled>T10 제출 내용 보기</button></li>
-            <li><strong>T09 · Studio 과제 09</strong><span>9월 30일 오전 09:06 제출 · 최종 확인 완료</span><button type="button" class="submission-view" aria-haspopup="dialog" aria-controls="submission-modal" disabled>T09 제출 내용 보기</button></li>
             <li><strong>T08 · Studio 과제 08</strong><span>9월 28일 오후 05:46 제출 · 최종 확인 완료</span><button type="button" class="submission-view" aria-haspopup="dialog" aria-controls="submission-modal" disabled>T08 제출 내용 보기</button></li>
             <li><strong>T07 · Studio 과제 07</strong><span>9월 27일 오전 12:18 제출 · 최종 확인 완료</span><button type="button" class="submission-view" aria-haspopup="dialog" aria-controls="submission-modal" disabled>T07 제출 내용 보기</button></li>
             <li><strong>T06 · Studio 과제 06</strong><span>9월 22일 오후 03:35 제출 · 최종 확인 완료</span><button type="button" class="submission-view" aria-haspopup="dialog" aria-controls="submission-modal" disabled>T06 제출 내용 보기</button></li>
@@ -74,6 +72,15 @@
             <li><strong>T02 · Studio 과제 02</strong><span>9월 13일 오전 12:58 제출 · 최종 확인 완료</span><button type="button" class="submission-view" aria-haspopup="dialog" aria-controls="submission-modal" disabled>T02 제출 내용 보기</button></li>
             <li><strong>T01 · Studio 과제 01</strong><span>9월 10일 오후 03:30 제출 · 최종 확인 완료</span><button type="button" class="submission-view" aria-haspopup="dialog" aria-controls="submission-modal" disabled>T01 제출 내용 보기</button></li>
           </ul>
+          </div>
+          <section id="submission-text-only" class="submission-text-only" aria-labelledby="submission-text-title">
+            <h3 id="submission-text-title">제출 내용만 보기</h3>
+            <ul id="submission-text-list" class="submission-text-list">
+              <li><strong>Studio 과제 09</strong><button type="button" class="submission-view" disabled>T09 제출 내용</button></li>
+              <li><strong>Studio 과제 10</strong><button type="button" class="submission-view" disabled>T10 제출 내용</button></li>
+              <li><strong>Studio 과제 11</strong><button type="button" class="submission-view" disabled>T11 제출 내용</button></li>
+            </ul>
+          </section>
           </div>
         </dialog>
       </section>
